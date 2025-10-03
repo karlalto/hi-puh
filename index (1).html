@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trolled 😂</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #000;
+      color: #ccc;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .page {
+      display: none;
+      font-size: 18px;
+      line-height: 1.6;
+      background: #333;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 10px rgba(255,255,255,0.1);
+      max-width: 90%;
+      width: 420px;
+      position: relative;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 26px;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+    p {
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: #ddd;
+    }
+    .gif-btn {
+      border: none;
+      background: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .gif-btn img {
+      max-width: 100%;
+      border-radius: 12px;
+    }
+    /* Middle finger spam */
+    .finger {
+      position: absolute;
+      font-size: 28px;
+      opacity: 0.3;
+      animation: float 5s infinite linear;
+    }
+    @keyframes float {
+      from { transform: translateY(100vh) rotate(0deg); }
+      to { transform: translateY(-100vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page 1 -->
+  <!-- Page 1 -->
+<div id="page1" class="page" style="display:block;">
+  <h1>Tangina mo </h1>
+  <button class="gif-btn" onclick="nextPage(1)">
+    <img src="https://media1.tenor.com/m/bgBQwUxX8VkAAAAC/cat-meme-laughing-gif.gif" alt="Cat Meme">
+  </button>
+  <div style="font-size:14px; color:#aaa; margin-top:5px;">Click Me</div>
+</div>
+  <!-- Page 2 -->
+  <div id="page2" class="page">
+    <h1>Pakyu 🖕</h1>
+    <img src="https://media1.tenor.com/m/ugmAZshth9EAAAAC/cat-middle.gif" alt="Cat Middle Finger" style="max-width:100%; border-radius:12px;">
+  </div>
+
+  <script>
+    function nextPage(step) {
+      document.querySelectorAll(".page").forEach(p => p.style.display = "none");
+      if (step === 1) {
+        document.getElementById("page2").style.display = "block";
+        addFingers();
+      }
+    }
+
+    function addFingers() {
+      const container = document.getElementById("page2");
+      for (let i = 0; i < 15; i++) {
+        let span = document.createElement("span");
+        span.className = "finger";
+        span.innerHTML = "🖕";
+        span.style.left = Math.random() * 100 + "%";
+        span.style.top = Math.random() * 100 + "%";
+        span.style.animationDuration = (3 + Math.random() * 5) + "s";
+        container.appendChild(span);
+      }
+    }
+  </script>
+
+</body>
+</html>
